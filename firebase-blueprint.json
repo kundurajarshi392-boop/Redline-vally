@@ -1,0 +1,161 @@
+{
+  "entities": {
+    "UserProfileSave": {
+      "title": "UserProfileSave",
+      "description": "Authenticated player profile, career progress, garage save, house furnishings, and driving settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "tokens": {
+          "type": "integer"
+        },
+        "selectedRacerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "selectedCarId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "ownedCarIds": {
+          "type": "array"
+        },
+        "collectedTokenIds": {
+          "type": "array"
+        },
+        "ownedFurnitureIds": {
+          "type": "array"
+        },
+        "carStates": {
+          "type": "object"
+        },
+        "placedFurnitureByHouse": {
+          "type": "object"
+        },
+        "stats": {
+          "type": "object"
+        },
+        "settings": {
+          "type": "object"
+        },
+        "missions": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "tokens",
+        "selectedRacerId",
+        "selectedCarId",
+        "ownedCarIds",
+        "collectedTokenIds",
+        "ownedFurnitureIds",
+        "carStates",
+        "placedFurnitureByHouse",
+        "stats",
+        "settings",
+        "missions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public racing leaderboard record keyed by user UID (no PII stored).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "racerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "carId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "carName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "pi": {
+          "type": "integer"
+        },
+        "bestLapMs": {
+          "type": "integer"
+        },
+        "wins": {
+          "type": "integer"
+        },
+        "racesCompleted": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "racerId",
+        "carId",
+        "carName",
+        "pi",
+        "bestLapMs",
+        "wins",
+        "racesCompleted",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfileSave" },
+      "description": "Private user cloud save and profile document readable and writable strictly by the owning authenticated user."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public global leaderboard entry per player containing track best lap, wins, car name, and PI without PII."
+    }
+  }
+}

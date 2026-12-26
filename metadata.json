@@ -1,0 +1,6 @@
+{
+  "name": "Redline Valley",
+  "description": "Browser-based 3D open-world and circuit racing simulation featuring physically modeled driving dynamics, AI rivals, and multi-camera telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
